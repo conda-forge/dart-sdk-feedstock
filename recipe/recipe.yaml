@@ -14,10 +14,18 @@ source:
     then:
       url: https://storage.googleapis.com/dart-archive/channels/stable/release/${{ version }}/sdk/dartsdk-linux-arm64-release.zip
       sha256: be4cb7cfdcd6902e470ce964ade174194a6f5bbdff6eab4fc3fe163343088e40
+  - if: linux and riscv64
+    then:
+      url: https://storage.googleapis.com/dart-archive/channels/stable/release/${{ version }}/sdk/dartsdk-linux-riscv64-release.zip
+      sha256: 340394de5a93ada2d84f06e1e2d6f5f9eb43e0fa3a60e2958124be75281f8231
   - if: win and x86_64
     then:
       url: https://storage.googleapis.com/dart-archive/channels/stable/release/${{ version }}/sdk/dartsdk-windows-x64-release.zip
       sha256: b57628aae2e7c0a98c158365fab4d1dd48be9c1000aae15913d3d577c7bee7f2
+  - if: win and arm64
+    then:
+      url: https://storage.googleapis.com/dart-archive/channels/stable/release/${{ version }}/sdk/dartsdk-windows-arm64-release.zip
+      sha256: 94bf1dd3d54be1e47aa2338faa0779aef8d332810fac03c2461b051d2b9332a3
   - if: osx and x86_64
     then:
       url: https://storage.googleapis.com/dart-archive/channels/stable/release/${{ version }}/sdk/dartsdk-macos-x64-release.zip
@@ -28,7 +36,7 @@ source:
       sha256: 8f90ada4add20fd8adcccc5655b69f8034429de824f56610d9dc1293ff322f51
 
 build:
-  number: 0
+  number: 1
   skip:
     - ppc64le
   dynamic_linking:
